@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      width: 400px;
+      margin: 0;
+      padding: 16px;
+      background-color: #0f0f18;
+      overflow-x: hidden;
+    }
+    .analyzer-header-content { text-align: center; margin-bottom: 20px; }
+    .analyzer-page-title { font-size: 1.5rem; margin-bottom: 4px; }
+    .tab-selector { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 8px; }
+    .tab-btn { flex-shrink: 0; padding: 8px 12px; font-size: 0.8rem; }
+    .input-card { padding: 16px; background: rgba(30, 30, 45, 0.4); }
+    .result-card { margin-top: 16px; padding: 16px; background: rgba(30, 30, 45, 0.4); }
+    .score-breakdown canvas { width: 150px !important; height: 150px !important; }
+    /* Hide some elements from analyzer.js that aren't in popup */
+    .toast { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="analyzer-header-content">
+    <h1 class="analyzer-page-title">Risk <span class="gradient-text">Analyzer</span></h1>
+  </div>
+  
+  <div class="tab-selector" role="tablist">
+    <button class="tab-btn active" id="tab-url" role="tab" aria-selected="true">URL Check</button>
+    <button class="tab-btn" id="tab-message" role="tab" aria-selected="false">Message</button>
+  </div>
+
+  <div class="tab-panels" style="margin-top: 16px;">
+    <!-- URL Tab -->
+    <div class="tab-panel active" id="panel-url">
+      <div class="input-card">
+        <input type="text" id="urlInput" class="url-input" placeholder="Paste suspicious link..." style="margin-bottom:12px;width:100%; box-sizing:border-box;" />
+        <button class="analyze-btn" id="analyzeUrlBtnPopup">
+          <span class="btn-text">Check URL</span>
+        </button>
+      </div>
+      <div class="result-card" id="urlResult">
+        <div class="result-placeholder"><p style="color:#94a3b8;text-align:center;font-size:0.9rem;">Results will appear here</p></div>
+      </div>
+    </div>
+    
+    <!-- Message Tab -->
+    <div class="tab-panel" id="panel-message" style="display:none;">
+      <div class="input-card">
+        <textarea id="messageInput" class="analysis-textarea" placeholder="Paste message..." rows="5" style="margin-bottom:12px;width:100%; box-sizing:border-box;"></textarea>
+        <button class="analyze-btn" id="analyzeMessageBtn">
+          <span class="btn-text">Analyze</span>
+        </button>
+      </div>
+      <div class="result-card" id="messageResult">
+        <div class="result-placeholder"><p style="color:#94a3b8;text-align:center;font-size:0.9rem;">Results will appear here</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

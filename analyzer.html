@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Risk Analyzer – StudentShield AI</title>
+  <meta name="description" content="Analyze suspicious messages, URLs, QR codes, and companies for scam risk." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <!-- Tesseract.js for OCR (Feature 5: Screenshot Analyzer) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- Chart.js for Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- html2pdf for Report Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-shield">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L3 7V14C3 20.075 7.85 25.73 14 27C20.15 25.73 25 20.075 25 14V7L14 2Z" fill="url(#sg2)" />
+          <path d="M10 14l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="sg2" x1="3" y1="2" x2="25" y2="27"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+        </svg>
+      </div>
+      <span class="logo-text">StudentShield <span class="logo-ai">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="analyzer.html" class="nav-link active">Analyzer</a></li>
+      <li><a href="index.html#report-scam" class="nav-link">Report</a></li>
+    </ul>
+    <div class="nav-badge">
+      <span class="badge-dot"></span>
+      <span>AI Active</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="analyzer-page-header">
+  <div class="analyzer-header-bg">
+    <div class="hero-orb orb-1" style="opacity:0.2;"></div>
+    <div class="hero-orb orb-2" style="opacity:0.15;"></div>
+  </div>
+  <div class="analyzer-header-content">
+    <h1 class="analyzer-page-title">Risk <span class="gradient-text">Analyzer</span></h1>
+    <p class="analyzer-page-sub">Choose an analysis type below. Our AI engine checks 50+ scam indicators instantly.</p>
+  </div>
+</div>
+
+<!-- ========== ANALYZER SECTION ========== -->
+<section class="analyzer-section" id="analyzer" style="padding-top:40px;">
+  <div class="container">
+
+    <!-- Tab Selector -->
+    <div class="tab-selector" role="tablist">
+      <button class="tab-btn active" id="tab-message" role="tab" aria-selected="true" onclick="switchTab('message')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Message Analyzer
+      </button>
+      <button class="tab-btn" id="tab-url" role="tab" aria-selected="false" onclick="switchTab('url')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        URL Analyzer
+      </button>
+      <button class="tab-btn" id="tab-qr" role="tab" aria-selected="false" onclick="switchTab('qr')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg>
+        QR Scanner
+      </button>
+      <button class="tab-btn" id="tab-company" role="tab" aria-selected="false" onclick="switchTab('company')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Company Check
+      </button>
+      <button class="tab-btn" id="tab-image" role="tab" aria-selected="false" onclick="switchTab('image')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Screenshot OCR
+      </button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="tab-panels">
+
+      <!-- MESSAGE TAB -->
+      <div class="tab-panel active" id="panel-message" role="tabpanel">
+        <div class="panel-grid">
+          <div class="input-card">
+            <div class="input-card-header">
+              <h3>Paste Suspicious Message</h3>
+              <span class="input-hint">Works with SMS, WhatsApp, Email, Telegram</span>
+            </div>
+            <div class="textarea-wrapper">
+              <textarea id="messageInput" class="analysis-textarea" placeholder="Paste the suspicious message here...
+
+Example:
+Congratulations! You have been selected for Google internship.
+Pay ₹999 registration fee immediately to confirm your slot.
+Limited seats available. Respond within 2 hours!" rows="10"></textarea>
+              <div class="char-counter"><span id="msgCharCount">0</span> characters</div>
+            </div>
+            <div class="sample-btns">
+              <span class="sample-label">Try sample:</span>
+              <button class="sample-btn" onclick="loadSample('scam1')">Internship Scam</button>
+              <button class="sample-btn" onclick="loadSample('scam2')">Scholarship Fraud</button>
+              <button class="sample-btn" onclick="loadSample('legit')">Legit Message</button>
+            </div>
+            <button class="analyze-btn" id="analyzeMessageBtn" onclick="analyzeMessage()">
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                Analyze Message
+              </span>
+              <span class="btn-loader" style="display:none;">
+                <span class="spinner"></span> Analyzing...
+              </span>
+            </button>
+          </div>
+          <div class="result-card" id="messageResult">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <p>Your risk analysis will appear here</p>
+              <span>Paste a message and click Analyze</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- URL TAB -->
+      <div class="tab-panel" id="panel-url" role="tabpanel">
+        <div class="panel-grid">
+          <div class="input-card">
+            <div class="input-card-header">
+              <h3>Check Suspicious URL or Domain</h3>
+              <span class="input-hint">Paste any URL, link, or domain name</span>
+            </div>
+            <div class="url-input-wrapper">
+              <span class="url-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <input type="text" id="urlInput" class="url-input" placeholder="e.g. google-internship-free.xyz or https://careers.google.com" />
+            </div>
+            <div class="sample-btns">
+              <span class="sample-label">Try sample:</span>
+              <button class="sample-btn" onclick="loadURLSample('fake1')">Fake Domain</button>
+              <button class="sample-btn" onclick="loadURLSample('fake2')">Typosquat</button>
+              <button class="sample-btn" onclick="loadURLSample('real')">Real URL</button>
+            </div>
+            <div class="url-comparison">
+              <div class="compare-item real">
+                <span class="compare-label">✅ Real</span>
+                <code>careers.google.com</code>
+              </div>
+              <div class="compare-arrow">→</div>
+              <div class="compare-item fake">
+                <span class="compare-label">🚨 Fake</span>
+                <code>google-careers-job.xyz</code>
+              </div>
+            </div>
+            <button class="analyze-btn" onclick="analyzeURL()">
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                Check URL
+              </span>
+            </button>
+          </div>
+          <div class="result-card" id="urlResult">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <p>URL risk report will appear here</p>
+              <span>Enter a URL and click Check</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR TAB -->
+      <div class="tab-panel" id="panel-qr" role="tabpanel">
+        <div class="panel-grid">
+          <div class="input-card">
+            <div class="input-card-header">
+              <h3>QR Code Scanner</h3>
+              <span class="input-hint">Upload a QR code image to extract and analyze its URL</span>
+            </div>
+            <div class="qr-upload-area" id="qrUploadArea" onclick="document.getElementById('qrFileInput').click()">
+              <div class="qr-upload-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3" rx="0.5"/><rect x="19" y="14" width="2" height="2" rx="0.5"/><rect x="14" y="19" width="2" height="2" rx="0.5"/><rect x="19" y="19" width="2" height="2" rx="0.5"/></svg>
+              </div>
+              <p class="qr-upload-text">Click or drag &amp; drop QR code image</p>
+              <span class="qr-upload-sub">Supports PNG, JPG, JPEG, WebP</span>
+              <input type="file" id="qrFileInput" accept="image/*" style="display:none;" onchange="handleQRUpload(event)" />
+            </div>
+            <div id="qrPreviewArea" style="display:none;">
+              <canvas id="qrCanvas" style="display:none;"></canvas>
+              <div class="qr-preview-content">
+                <img id="qrPreviewImg" alt="QR Preview" class="qr-preview-img" />
+                <div class="qr-decoded-url" id="qrDecodedUrl"></div>
+              </div>
+            </div>
+            <button class="analyze-btn" id="analyzeQRBtn" onclick="analyzeQR()" style="display:none;">
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/></svg>
+                Analyze QR Code
+              </span>
+            </button>
+          </div>
+          <div class="result-card" id="qrResult">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <p>QR analysis will appear here</p>
+              <span>Upload a QR code image to get started</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPANY TAB -->
+      <div class="tab-panel" id="panel-company" role="tabpanel">
+        <div class="panel-grid">
+          <div class="input-card">
+            <div class="input-card-header">
+              <h3>Company Verification</h3>
+              <span class="input-hint">Check if a company offering you a job/internship is legitimate</span>
+            </div>
+            <div class="company-inputs">
+              <div class="input-group">
+                <label class="input-label">Company Name</label>
+                <input type="text" id="companyName" class="text-input" placeholder="e.g. TechSoft Solutions Pvt Ltd" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">Website / Domain (if given)</label>
+                <input type="text" id="companyWebsite" class="text-input" placeholder="e.g. techsoft-solutions.com" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">Email Domain Used</label>
+                <input type="text" id="companyEmail" class="text-input" placeholder="e.g. hr@techsoft-solutions.xyz" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">Job Type Offered</label>
+                <select id="jobType" class="text-input">
+                  <option value="">Select...</option>
+                  <option value="internship">Internship</option>
+                  <option value="placement">Full-time Placement</option>
+                  <option value="parttime">Part-time Job</option>
+                  <option value="freelance">Freelance Project</option>
+                  <option value="scholarship">Scholarship / Course</option>
+                </select>
+              </div>
+            </div>
+            <div class="checklist-section">
+              <p class="checklist-title">What were you asked for?</p>
+              <div class="checklist-grid">
+                <label class="check-item"><input type="checkbox" id="ck-fee" value="30"> Registration fee payment</label>
+                <label class="check-item"><input type="checkbox" id="ck-docs" value="10"> Personal documents upfront</label>
+                <label class="check-item"><input type="checkbox" id="ck-urgency" value="20"> Immediate response required</label>
+                <label class="check-item"><input type="checkbox" id="ck-whatsapp" value="15"> Contact only via WhatsApp</label>
+                <label class="check-item"><input type="checkbox" id="ck-nointerv" value="10"> No interview conducted</label>
+                <label class="check-item"><input type="checkbox" id="ck-highpay" value="20"> Unusually high salary</label>
+              </div>
+            </div>
+            <button class="analyze-btn" onclick="verifyCompany()">
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Verify Company
+              </span>
+            </button>
+          </div>
+          <div class="result-card" id="companyResult">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <p>Company verification report will appear here</p>
+              <span>Fill in the details and click Verify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- IMAGE / SCREENSHOT TAB -->
+      <div class="tab-panel" id="panel-image" role="tabpanel">
+        <div class="panel-grid">
+          <div class="input-card">
+            <div class="input-card-header">
+              <h3>Upload a Screenshot</h3>
+              <span class="input-hint">Extracts text from WhatsApp or Email images.</span>
+            </div>
+            
+            <div class="qr-scanner-box" id="imageUploadBox" style="text-align: center; border: 2px dashed rgba(99,102,241,0.5); padding: 40px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;" onclick="document.getElementById('imageInputFile').click()">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" style="margin-bottom: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <h4 style="margin: 0 0 8px 0; color: #e2e8f0;">Click to upload screenshot</h4>
+              <p style="margin: 0; color: #94a3b8; font-size: 0.85rem;">Supports JPG, PNG (Max 5MB)</p>
+              <input type="file" id="imageInputFile" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+            </div>
+            
+            <div id="imagePreviewContainer" style="display: none; margin-top: 20px; text-align: center;">
+              <img id="imagePreview" src="" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
+              <div style="margin-top: 12px;">
+                <button class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="document.getElementById('imageInputFile').click()">Change Image</button>
+              </div>
+            </div>
+
+            <button class="analyze-btn" id="analyzeImageBtn" style="margin-top: 24px; display: none;" onclick="extractAndAnalyzeImage()">
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Extract Text & Analyze
+              </span>
+            </button>
+            <div id="ocrProgress" style="display: none; margin-top: 16px; color: #6366f1; font-weight: 600; text-align: center;"></div>
+          </div>
+
+          <!-- Image Result Area -->
+          <div class="result-card" id="imageResult">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <p>Upload a screenshot to extract text via AI OCR and scan for threats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tab-panels -->
+  </div>
+</section>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script src="js/analyzer.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

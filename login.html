@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - StudentShield AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --glass-bg: rgba(30, 41, 59, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary-accent: #6366f1;
+      --secondary-accent: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      position: relative;
+      color: var(--text-main);
+    }
+
+    /* Dynamic Animated Background */
+    .bg-shape {
+      position: absolute;
+      filter: blur(80px);
+      z-index: 0;
+      border-radius: 50%;
+      animation: float 10s infinite ease-in-out alternate;
+    }
+
+    .shape-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(99, 102, 241, 0.25);
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 500px;
+      height: 500px;
+      background: rgba(139, 92, 246, 0.2);
+      bottom: -20%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .shape-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(16, 185, 129, 0.15);
+      top: 40%;
+      left: 50%;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 50px) scale(1.1); }
+    }
+
+    /* Main Container */
+    .auth-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      width: 1000px;
+      max-width: 95%;
+      height: 600px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    /* Left Side: Branding / Visuals */
+    .auth-banner {
+      flex: 1.2;
+      background: linear-gradient(145deg, rgba(15,23,42,0.8) 0%, rgba(30,41,59,0.4) 100%);
+      border-right: 1px solid var(--glass-border);
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Banner Overlay Grid */
+    .auth-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3rem;
+    }
+
+    .brand-logo svg {
+      filter: drop-shadow(0 0 10px rgba(99,102,241,0.5));
+    }
+
+    .banner-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin: 0 0 1rem 0;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .banner-text p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 85%;
+    }
+
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 100px;
+      color: #10b981;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 2rem;
+    }
+
+    /* Right Side: Form */
+    .auth-form-section {
+      flex: 1;
+      padding: 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.3);
+    }
+
+    .form-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .form-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin: 0 0 0.5rem 0;
+      color: #fff;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      color: #64748b;
+      width: 20px;
+      height: 20px;
+      transition: color 0.3s;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem; /* Space for icon */
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary-accent);
+      background: rgba(15, 23, 42, 0.8);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    .input-group input:focus + .input-icon {
+      color: var(--primary-accent);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 16px;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: color 0.3s;
+    }
+
+    .password-toggle:hover {
+      color: #fff;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .auth-submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .auth-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+    }
+
+    .auth-submit-btn:hover::after {
+      left: 100%;
+    }
+
+    .auth-submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .auth-toggle a {
+      color: var(--primary-accent);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 5px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    .auth-toggle a:hover {
+      color: #a5b4fc;
+      text-shadow: 0 0 8px rgba(165, 180, 252, 0.5);
+    }
+
+    .auth-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .auth-wrapper {
+        flex-direction: column;
+        height: auto;
+        max-width: 500px;
+      }
+      .auth-banner {
+        padding: 3rem 2rem;
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .banner-text h1 { font-size: 2rem; }
+      .auth-form-section { padding: 3rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Background -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <div class="auth-wrapper">
+    <!-- Left Banner Area -->
+    <div class="auth-banner">
+      <div class="banner-content">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L3 7V14C3 20.075 7.85 25.73 14 27C20.15 25.73 25 20.075 25 14V7L14 2Z" fill="url(#shieldGrad)" />
+            <path d="M10 14l3 3 6-6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="3" y1="2" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          StudentShield AI
+        </div>
+
+        <div class="banner-text">
+          <h1 id="banner-title">Welcome Back.</h1>
+          <p id="banner-desc">Log in to access powerful AI tools designed to protect you from internship fraud and malicious cyber threats on campus.</p>
+        </div>
+
+        <div class="security-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          End-to-End Encrypted Auth
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Area -->
+    <div class="auth-form-section">
+      <div class="form-header">
+        <h2 id="form-title">Login</h2>
+        <p id="form-subtitle">Enter your Student ID to continue</p>
+      </div>
+
+      <div id="auth-error" class="auth-error hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span id="auth-error-text"></span>
+      </div>
+
+      <form id="auth-form">
+        <div class="input-group">
+          <label for="studentId">Student ID Number</label>
+          <div class="input-wrapper">
+            <input type="text" id="studentId" placeholder="e.g. 2026CS1045" required />
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Security Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="••••••••" required />
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <button type="button" id="togglePassword" class="password-toggle" aria-label="Toggle password visibility">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="auth-submit-btn">Access Platform</button>
+      </form>
+
+      <div class="auth-toggle">
+        <span id="auth-toggle-text">New to StudentShield?</span> 
+        <a href="#" id="auth-toggle-link">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isLoginMode = true;
+
+    // UI Elements
+    const elements = {
+      bannerTitle: document.getElementById('banner-title'),
+      bannerDesc: document.getElementById('banner-desc'),
+      formTitle: document.getElementById('form-title'),
+      formSubtitle: document.getElementById('form-subtitle'),
+      submitBtn: document.getElementById('auth-submit-btn'),
+      toggleText: document.getElementById('auth-toggle-text'),
+      toggleLink: document.getElementById('auth-toggle-link'),
+      errBox: document.getElementById('auth-error'),
+      errText: document.getElementById('auth-error-text')
+    };
+
+    function showError(msg, isSuccess = false) {
+      elements.errBox.classList.remove('hidden');
+      elements.errText.innerText = msg;
+      
+      if (isSuccess) {
+        elements.errBox.style.background = 'rgba(16,185,129,0.1)';
+        elements.errBox.style.color = '#10b981';
+        elements.errBox.style.borderColor = 'rgba(16,185,129,0.2)';
+        elements.errBox.querySelector('svg').outerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+      } else {
+        elements.errBox.style.background = 'rgba(239,68,68,0.1)';
+        elements.errBox.style.color = '#ef4444';
+        elements.errBox.style.borderColor = 'rgba(239,68,68,0.2)';
+        elements.errBox.querySelector('svg').outerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+      }
+    }
+
+    document.getElementById('auth-toggle-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      isLoginMode = !isLoginMode;
+      
+      // Animate form switch
+      const rightSide = document.querySelector('.auth-form-section');
+      rightSide.style.opacity = '0';
+      rightSide.style.transform = 'translateY(10px)';
+      
+      setTimeout(() => {
+        elements.errBox.classList.add('hidden');
+        
+        if (isLoginMode) {
+          elements.bannerTitle.innerText = "Welcome Back.";
+          elements.bannerDesc.innerText = "Log in to access powerful AI tools designed to protect you from internship fraud and malicious cyber threats on campus.";
+          elements.formTitle.innerText = "Login";
+          elements.formSubtitle.innerText = "Enter your Student ID to continue";
+          elements.submitBtn.innerText = "Access Platform";
+          elements.toggleText.innerText = "New to StudentShield?";
+          elements.toggleLink.innerText = "Create Account";
+        } else {
+          elements.bannerTitle.innerText = "Join the Shield.";
+          elements.bannerDesc.innerText = "Create a secure account to verify companies, scan suspicious links, and protect the student community.";
+          elements.formTitle.innerText = "Sign Up";
+          elements.formSubtitle.innerText = "Register using your official Student ID";
+          elements.submitBtn.innerText = "Create Account";
+          elements.toggleText.innerText = "Already registered?";
+          elements.toggleLink.innerText = "Log In Here";
+        }
+
+        rightSide.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+        rightSide.style.opacity = '1';
+        rightSide.style.transform = 'translateY(0)';
+      }, 200);
+    });
+
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passInput = document.getElementById('password');
+      const icon = this.querySelector('svg');
+      
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      } else {
+        passInput.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const studentId = document.getElementById('studentId').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      
+      elements.errBox.classList.add('hidden');
+      const ogText = elements.submitBtn.innerText;
+      elements.submitBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite; display:inline-block; vertical-align:middle; margin-right:8px;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Processing...`;
+      elements.submitBtn.disabled = true;
+      
+      const endpoint = isLoginMode ? '/api/auth/login' : '/api/auth/register';
+      
+      let isSuccess = false;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student_id: studentId, password: pass })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          isSuccess = true;
+          if (isLoginMode) {
+            localStorage.setItem('student_jwt', data.token);
+            localStorage.setItem('student_id', data.student_id);
+            
+            const params = new URLSearchParams(window.location.search);
+            const redirectUrl = params.get('redirect_to') || 'index.html';
+            
+            // Success Animation before redirect
+            elements.submitBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:8px;"><polyline points="20 6 9 17 4 12"></polyline></svg> Success!`;
+            elements.submitBtn.style.background = '#10b981';
+            
+            setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 100);
+          } else {
+            // Success Animation
+            elements.submitBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:8px;"><polyline points="20 6 9 17 4 12"></polyline></svg> Account Created!`;
+            elements.submitBtn.style.background = '#10b981';
+
+            // Auto-login the user immediately
+            const loginRes = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ student_id: studentId, password: pass })
+            });
+            const loginData = await loginRes.json();
+
+            if (loginRes.ok) {
+              localStorage.setItem('student_jwt', loginData.token);
+              localStorage.setItem('student_id', loginData.student_id);
+              
+              const params = new URLSearchParams(window.location.search);
+              const redirectUrl = params.get('redirect_to') || 'index.html';
+              
+              setTimeout(() => {
+                window.location.href = redirectUrl;
+              }, 100);
+            } else {
+              showError('Registration successful! You can now log in.', true);
+              setTimeout(() => {
+                document.getElementById('auth-toggle-link').click(); // switch to login
+                document.getElementById('password').value = '';
+              }, 1500);
+            }
+          }
+        } else {
+          showError(data.message || 'Authentication failed.');
+        }
+      } catch (err) {
+        showError('Server connection error. Is the backend running?');
+      } finally {
+        if (!isSuccess) {
+          elements.submitBtn.innerText = ogText;
+          elements.submitBtn.disabled = false;
+        }
+      }
+    });
+
+    // Add spin keyframe dynamically
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes spin { 100% { transform: rotate(360deg); } }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

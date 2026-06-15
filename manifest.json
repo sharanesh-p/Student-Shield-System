@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "StudentShield AI Scanner",
+  "version": "1.0",
+  "description": "AI-powered scanner for detecting student internship scams, fake URLs, and malicious QR codes directly from your browser.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

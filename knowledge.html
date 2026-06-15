@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Knowledge Base – StudentShield AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e2e8f0; }
+    .kb-hero { padding: 120px 24px 60px; text-align: center; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16,185,129,0.15) 0%, transparent 70%); }
+    .kb-title { font-size: 3rem; font-weight: 800; margin-bottom: 16px; }
+    .kb-sub { color: #94a3b8; max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+    .kb-container { max-width: 800px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .kb-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; margin-bottom: 24px; overflow: hidden; transition: all 0.3s ease;
+    }
+    .kb-card:hover { border-color: rgba(16,185,129,0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    
+    .kb-header { padding: 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .kb-header h3 { font-size: 1.3rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 12px; }
+    .kb-icon { font-size: 1.5rem; background: rgba(16,185,129,0.1); padding: 8px; border-radius: 8px; }
+    .kb-toggle { transition: transform 0.3s; }
+    
+    .kb-body { padding: 0 24px 24px; display: none; }
+    .kb-card.active .kb-body { display: block; }
+    .kb-card.active .kb-toggle { transform: rotate(180deg); }
+
+    .kb-section { margin-bottom: 20px; }
+    .kb-section h4 { color: #10b981; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .kb-section p, .kb-section ul { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+    .kb-section ul { padding-left: 20px; }
+    .kb-section li { margin-bottom: 6px; }
+
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #10b981; text-decoration: none; font-weight: 600; margin-bottom: 30px; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;">
+      <div class="logo-shield">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 2L4 7v7c0 6.5 4.5 11.5 10 13 5.5-1.5 10-6.5 10-13V7L14 2z" fill="#10b981"/></svg>
+      </div>
+      <span class="logo-text">StudentShield <span class="logo-ai">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="analyzer.html" class="nav-link">Analyzer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="kb-hero">
+  <h1 class="kb-title">Scam <span style="color:#10b981;">Knowledge Base</span></h1>
+  <p class="kb-sub">Understand how cybercriminals target students, how to spot the red flags, and how to verify authenticity.</p>
+</div>
+
+<div class="kb-container">
+  <a href="index.html" class="back-link">← Back to Dashboard</a>
+
+  <!-- Scam 1 -->
+  <div class="kb-card">
+    <div class="kb-header" onclick="this.parentElement.classList.toggle('active')">
+      <h3><span class="kb-icon">💼</span> Fake Internship & Job Scams</h3>
+      <svg class="kb-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="kb-body">
+      <div class="kb-section">
+        <h4>How it works</h4>
+        <p>Scammers pose as recruiters from top companies (like Google, Amazon, or TCS) and offer guaranteed placements without an interview. After "selecting" you, they demand a refundable security deposit, laptop fee, or registration fee.</p>
+      </div>
+      <div class="kb-section">
+        <h4>Red Flags</h4>
+        <ul>
+          <li>Asking for upfront payment (registration, training, or equipment fees).</li>
+          <li>Communication happens entirely on WhatsApp or Telegram.</li>
+          <li>Email comes from a free provider (@gmail.com) instead of a corporate domain.</li>
+          <li>"Guaranteed" job offer without a technical interview.</li>
+        </ul>
+      </div>
+      <div class="kb-section">
+        <h4>How to Verify</h4>
+        <p>Never pay a recruiter. Verify the job opening directly on the company's official career portal. Check the sender's email domain closely for typosquatting (e.g., @amazon-careers.com instead of @amazon.jobs).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scam 2 -->
+  <div class="kb-card">
+    <div class="kb-header" onclick="this.parentElement.classList.toggle('active')">
+      <h3><span class="kb-icon">🎓</span> Scholarship Fraud</h3>
+      <svg class="kb-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="kb-body">
+      <div class="kb-section">
+        <h4>How it works</h4>
+        <p>Students receive emails or SMS claiming they have been selected for a government or private scholarship. To claim the funds, the student must click a link and pay a "processing fee" or share their banking credentials.</p>
+      </div>
+      <div class="kb-section">
+        <h4>Red Flags</h4>
+        <ul>
+          <li>You didn't apply for the scholarship.</li>
+          <li>Requires an application or processing fee to release funds.</li>
+          <li>Requests sensitive data like bank account PINs or OTPs.</li>
+          <li>High pressure ("Claim within 24 hours or lose it").</li>
+        </ul>
+      </div>
+      <div class="kb-section">
+        <h4>How to Verify</h4>
+        <p>Check the official government portal (e.g., National Scholarship Portal in India). Legitimate scholarships never ask for money to give you money.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scam 3 -->
+  <div class="kb-card">
+    <div class="kb-header" onclick="this.parentElement.classList.toggle('active')">
+      <h3><span class="kb-icon">📱</span> QR Code Payment Scams</h3>
+      <svg class="kb-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="kb-body">
+      <div class="kb-section">
+        <h4>How it works</h4>
+        <p>When a student tries to sell old books or furniture online, a "buyer" contacts them. The buyer says they will send money via a QR code. However, scanning a QR code on UPI apps only DEDUCTS money from your account, it never receives money.</p>
+      </div>
+      <div class="kb-section">
+        <h4>Red Flags</h4>
+        <ul>
+          <li>Being asked to scan a QR code to "receive" money.</li>
+          <li>The UPI app shows a "Pay" button when you scan.</li>
+          <li>Buyer insists they have a special "merchant account" that works differently.</li>
+        </ul>
+      </div>
+      <div class="kb-section">
+        <h4>How to Verify</h4>
+        <p>Remember the golden rule of UPI: <strong>You only enter your UPI PIN to SEND money, never to RECEIVE money.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scam 4 -->
+  <div class="kb-card">
+    <div class="kb-header" onclick="this.parentElement.classList.toggle('active')">
+      <h3><span class="kb-icon">🎣</span> Phishing & Account Takeover</h3>
+      <svg class="kb-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="kb-body">
+      <div class="kb-section">
+        <h4>How it works</h4>
+        <p>Scammers send fake alerts pretending to be your bank, university, or a service like Netflix. They claim your account is suspended and provide a link to a fake login page designed to steal your password and OTP.</p>
+      </div>
+      <div class="kb-section">
+        <h4>Red Flags</h4>
+        <ul>
+          <li>URL looks strange (e.g., netflix-update-acc.com).</li>
+          <li>Creates a false sense of panic or urgency.</li>
+          <li>Page asks for OTP, ATM PIN, or CVV.</li>
+        </ul>
+      </div>
+      <div class="kb-section">
+        <h4>How to Verify</h4>
+        <p>Never click links in unexpected security alerts. Type the official URL directly into your browser or use the official mobile app to check your account status.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
